@@ -16,6 +16,8 @@ GLAZE: 120g icing sugar, 2 tbsp milk, 1/2 tsp vanilla extract.
 
 
 def main() -> None:
+    # Gate: the entry must be 1-1000 UTF-8 characters (see kit RULES.txt).
+    assert 1 <= len(RECIPE) <= 1000, f"recipe length {len(RECIPE)} outside 1-1000 gate"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
